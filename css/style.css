@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #0b0f2a;
+}
+
+.pricing-container {
+    display: flex;
+    flex-wrap: wrap; /* Permite que os cards quebrem a linha */
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.pricing-card {
+    width: 320px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: center;
+}
+
+.pricing-header {
+    position: relative;
+    color: #fff;
+    padding: 50px 20px 70px; /* Aumentado para a forma diagonal */
+}
+
+.pricing-header h3 {
+    font-size: 2em;
+    font-weight: 600;
+}
+
+.pricing-header p {
+    font-size: 1.5em;
+    font-weight: 300;
+}
+
+.pricing-header p span {
+    font-size: 2.5em;
+    font-weight: 700;
+}
+
+/* Forma diagonal no topo do card */
+.pricing-header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; /* Distância para criar o efeito diagonal */
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: inherit; /* Hereda o gradiente do header */
+    transform: skewY(-5deg); /* Cria a inclinação */
+    transform-origin: bottom right;
+}
+
+.pricing-body {
+    padding: 40px 20px 20px;
+}
+
+.pricing-body p {
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.pricing-body ul {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.pricing-body ul li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    color: #333;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+.pricing-body ul li i {
+    font-size: 1.2em;
+    margin-left: auto;
+}
+
+.pricing-body ul li .fa-check {
+    color: #4fcf70;
+}
+
+.pricing-body ul li .fa-times {
+    color: #ff5252;
+}
+
+.purchase-btn {
+    display: block;
+    padding: 15px 30px;
+    margin-top: 20px;
+    text-decoration: none;
+    color: #fff;
+    border-radius: 50px;
+    font-size: 1em;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.purchase-btn:hover {
+    filter: brightness(1.2);
+}
+
+/* Regras de responsividade */
+@media (max-width: 768px) {
+    .pricing-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .pricing-card {
+        width: 100%;
+        max-width: 320px;
+    }
+}
